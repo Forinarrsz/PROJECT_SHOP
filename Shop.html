@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Компьютерный Магазин</title>
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #121212; 
+            color: #ffffff; 
+            line-height: 1.6;
+        }
+
+        
+        header {
+            background: linear-gradient(135deg, #ff0000, #cc0000); 
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(255, 0, 0, 0.3);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav ul li {
+            display: inline-block;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        nav ul li a:hover {
+            background-color: #fff;
+            color: #ff0000;
+            transform: translateY(-2px);
+        }
+
+
+        .tab {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .tab.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .product {
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.2);
+        }
+
+        .product img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .product h4 {
+            color: #ff6b6b;
+            margin: 10px 0;
+            font-size: 1.3em;
+        }
+
+        .product p {
+            font-size: 1.1em;
+            color: #ddd;
+            margin: 10px 0;
+        }
+
+        .product button {
+            background: linear-gradient(135deg, #ff4757, #ff3838);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .product button:hover {
+            background: linear-gradient(135deg, #ff3838, #ff1f1f);
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        #cart {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 350px;
+            background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        #cart h2 {
+            color: #ff6b6b;
+            text-align: center;
+            margin-top: 0;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .cart-item {
+            background: #2a2a2a;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #ff4757;
+        }
+
+        .cart-item button {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 0.9em;
+        }
+
+        .cart-item button:hover {
+            background: #ff3838;
+        }
+
+        #totalPrice {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        #placeOrderBtn {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #ff4757, #ff3838);
+            color: white;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        #placeOrderBtn:hover {
+            background: linear-gradient(135deg, #ff3838, #ff1f1f);
+            transform: translateX(-50%) translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+        }
+
+        /* Поиск и фильтры */
+        #searchInput {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: #2a2a2a;
+            color: #fff;
+            font-size: 1em;
+        }
+
+        #searchInput::placeholder {
+            color: #aaa;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .filters label {
+            display: flex;
+            align-items: center;
+            background: #2a2a2a;
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 1px solid #333;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .filters label:hover {
+            background: #ff4757;
+            border-color: #ff4757;
+        }
+
+        .filters input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            #cart {
+                position: static;
+                width: 100%;
+                margin: 20px 0;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            .product {
+                margin-bottom: 15px;
+                padding: 15px;
+            }
+        }
+
+        /* Скрытие пустых секций */
+        .empty-tab {
+            text-align: center;
+            padding: 40px;
+            color: #aaa;
+        }
+
+        .empty-tab h2 {
+            color: #ff6b6b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🖥️ Компьютерный Магазин</h1>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showTab('cpus')">🧠 Процессоры</a></li>
+                <li><a href="#" onclick="showTab('gpus')">🎮 Видеокарты</a></li>
+                <li><a href="#" onclick="showTab('motherboards')">🔌 Материнские платы</a></li>
+                <li><a href="#" onclick="showTab('ram')">💾 Оперативная память</a></li>
+                <li><a href="#" onclick="showTab('storage')">🗄️ Накопители</a></li>
+                <li><a href="#" onclick="showTab('psus')">🔋 Блоки питания</a></li>
+                <li><a href="#" onclick="showTab('cooling')">❄️ Охлаждение</a></li>
+                <li><a href="#" onclick="showTab('cases')">📦 Корпуса</a></li>
+                <li><a href="#" onclick="showTab('builds')">⚙️ Готовые сборки</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <div class="filters">
+            <label><input type="checkbox" value="ASUS" onchange="applyFilters()"> 🖥️ ASUS</label>
+            <label><input type="checkbox" value="Intel" onchange="applyFilters()"> 💻 Intel</label>
+            <label><input type="checkbox" value="NVIDIA" onchange="applyFilters()"> 🎯 NVIDIA</label>
+            <label><input type="checkbox" value="AMD" onchange="applyFilters()"> ⚡ AMD</label>
+        </div>
+
+        <input type="text" id="searchInput" placeholder="🔍 Поиск товаров..." onkeyup="filterProducts()">
+
+
+        <section id="cpus" class="tab active">
+            <h2>🧠 Процессоры</h2>
+            <div class="product">
+                <img src="img/cpu11.png" alt="Процессор Intel Core i5">
+                <h4>Intel Core i5-12400F</h4>
+                <p>Цена: 15 000 руб.</p>
+                <button onclick="addToCart('cpu', 'Intel Core i5-12400F', 15000)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/cpu122.webp" alt="Процессор AMD Ryzen 5">
+                <h4>AMD Ryzen 5 5600X</h4>
+                <p>Цена: 16 500 руб.</p>
+                <button onclick="addToCart('cpu', 'AMD Ryzen 5 5600X', 16500)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/cpu133.webp" alt="Процессор Intel Core i7">
+                <h4>Intel Core i7-12700K</h4>
+                <p>Цена: 28 000 руб.</p>
+                <button onclick="addToCart('cpu', 'Intel Core i7-12700K', 28000)">🛒 Добавить в корзину</button>
+            </div>
+        </section>
+
+
+        <section id="gpus" class="tab">
+            <h2>🎮 Видеокарты</h2>
+            <div class="product">
+                <img src="img/gpu11.png" width="400" height="400" alt="ASUS GeForce RTX 2060">
+                <h4>ASUS RTX 2060 Dual EVO</h4>
+                <p>Цена: 25 000 руб.</p>
+                <button onclick="addToCart('gpu', 'ASUS GeForce RTX 2060 Dual EVO', 25000)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/gpu133.webp"  alt="AMD Radeon RX 5700">
+                <h4>Sapphire RX 5700 XT</h4>
+                <p>Цена: 32 000 руб.</p>
+                <button onclick="addToCart('gpu', 'Sapphire RX 5700 XT', 32000)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/gpu144.png"  alt="NVIDIA GeForce RTX 4070 Ti">
+                <h4>NVIDIA RTX 4070 Ti SUPER</h4>
+                <p>Цена: 85 000 руб.</p>
+                <button onclick="addToCart('gpu', 'NVIDIA RTX 4070 Ti SUPER', 85000)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/gpu155.png"  alt="GeForce RTX 3060">
+                <h4>MSI RTX 3060 Gaming X</h4>
+                <p>Цена: 38 000 руб.</p>
+                <button onclick="addToCart('gpu', 'MSI RTX 3060 Gaming X', 38000)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/gpu166.png"  alt="GeForce RTX 3050">
+                <h4>Gigabyte RTX 3050 Eagle</h4>
+                <p>Цена: 22 000 руб.</p>
+                <button onclick="addToCart('gpu', 'Gigabyte RTX 3050 Eagle', 22000)">🛒 Добавить в корзину</button>
+            </div>
+        </section>
+
+
+        <section id="motherboards" class="tab">
+            <h2>🔌 Материнские платы</h2>
+            <div class="product">
+                <img src="img/mb11.webp"  alt="ASUS ROG Strix B550-F">
+                <h4>ASUS ROG STRIX B550-F GAMING</h4>
+                <p>Цена: 18 000 руб.</p>
+                <button onclick="addToCart('mb', 'ASUS ROG STRIX B550-F GAMING', 18000)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/mb12.png"  alt="MSI PRO B660M-A">
+                <h4>MSI PRO B660M-A DDR4</h4>
+                <p>Цена: 12 500 руб.</p>
+                <button onclick="addToCart('mb', 'MSI PRO B660M-A DDR4', 12500)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/mb13.png"  alt="Gigabyte Z790 AORUS">
+                <h4>Gigabyte Z790 AORUS ELITE AX</h4>
+                <p>Цена: 25 000 руб.</p>
+                <button onclick="addToCart('mb', 'Gigabyte Z790 AORUS ELITE AX', 25000)">🛒 Добавить в корзину</button>
+            </div>
+        </section>
+
+
+        <section id="ram" class="tab">
+            <h2>💾 Оперативная память</h2>
+            <div class="product">
+                <img src="img/ram1.webp"  alt="8GB DDR4 RAM">
+                <h4>Kingston Fury Beast 8GB DDR4 3200MHz</h4>
+                <p>Цена: 4 500 руб.</p>
+                <button onclick="addToCart('ram', 'Kingston Fury Beast 8GB DDR4 3200MHz', 4500)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/ram2.avif"  alt="16GB DDR4 RAM">
+                <h4>Corsair Vengeance LPX 16GB DDR4 3600MHz</h4>
+                <p>Цена: 8 200 руб.</p>
+                <button onclick="addToCart('ram', 'Corsair Vengeance LPX 16GB DDR4 3600MHz', 8200)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/ram3.png" width="300" height="300" alt="32GB DDR5 RAM">
+                <h4>G.Skill Trident Z5 RGB 32GB DDR5 6000MHz</h4>
+                <p>Цена: 18 000 руб.</p>
+                <button onclick="addToCart('ram', 'G.Skill Trident Z5 RGB 32GB DDR5 6000MHz', 18000)">🛒 Добавить в корзину</button>
+            </div>
+        </section>
+
+
+        <section id="storage" class="tab">
+            <h2>🗄️ Накопители</h2>
+            <div class="product">
+                <img src="img/ssd1.avif" width="300" height="300" alt="1TB NVMe SSD">
+                <h4>Samsung 970 EVO Plus 1TB NVMe SSD</h4>
+                <p>Цена: 9 500 руб.</p>
+                <button onclick="addToCart('storage', 'Samsung 970 EVO Plus 1TB NVMe SSD', 9500)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/ssd2.png" width="300" height="300" alt="2TB HDD">
+                <h4>WD Blue 2TB 7200RPM HDD</h4>
+                <p>Цена: 6 800 руб.</p>
+                <button onclick="addToCart('storage', 'WD Blue 2TB 7200RPM HDD', 6800)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/ssd3.png" width="300" height="300" alt="500GB SATA SSD">
+                <h4>Crucial MX500 500GB SATA SSD</h4>
+                <p>Цена: 4 200 руб.</p>
+                <button onclick="addToCart('storage', 'Crucial MX500 500GB SATA SSD', 4200)">🛒 Добавить в корзину</button>
+            </div>
+        </section>
+
+
+        <section id="psus" class="tab">
+            <h2>🔋 Блоки питания</h2>
+            <div class="product">
+                <img src="img/bp1.avif"  alt="650W PSU">
+                <h4>Corsair RM650x 650W 80+ Gold</h4>
+                <p>Цена: 9 800 руб.</p>
+                <button onclick="addToCart('psu', 'Corsair RM650x 650W 80+ Gold', 9800)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/bp2.webp"  alt="850W PSU">
+                <h4>Seasonic Focus GX-850 850W 80+ Gold</h4>
+                <p>Цена: 14 500 руб.</p>
+                <button onclick="addToCart('psu', 'Seasonic Focus GX-850 850W 80+ Gold', 14500)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/bp3.png"  alt="1000W PSU">
+                <h4>EVGA SuperNOVA 1000 G6 1000W 80+ Gold</h4>
+                <p>Цена: 19 000 руб.</p>
+                <button onclick="addToCart('psu', 'EVGA SuperNOVA 1000 G6 1000W 80+ Gold', 19000)">🛒 Добавить в корзину</button>
+            </div>
+        </section>
+
+
+        <section id="cooling" class="tab">
+            <h2>❄️ Охлаждение</h2>
+            <div class="product">
+                <img src="img/cool1.webp" alt="CPU Air Cooler">
+                <h4>Noctua NH-U12S CPU Air Cooler</h4>
+                <p>Цена: 7 200 руб.</p>
+                <button onclick="addToCart('cooling', 'Noctua NH-U12S CPU Air Cooler', 7200)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/cool2.png" width="300" height="300" alt="240mm AIO Liquid Cooler">
+                <h4>NZXT Kraken X63 240mm AIO</h4>
+                <p>Цена: 15 000 руб.</p>
+                <button onclick="addToCart('cooling', 'NZXT Kraken X63 240mm AIO', 15000)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/cool3.webp" width="300" height="300" alt="Case Fans">
+                <h4>Arctic P12 PWM PST 120mm Fan (3-pack)</h4>
+                <p>Цена: 3 500 руб.</p>
+                <button onclick="addToCart('cooling', 'Arctic P12 PWM PST 120mm Fan (3-pack)', 3500)">🛒 Добавить в корзину</button>
+            </div>
+        </section>
+
+
+        <section id="cases" class="tab">
+            <h2>📦 Корпуса</h2>
+            <div class="product">
+                <img src="img/case1.png"  alt="Mid Tower Case">
+                <h4>Fractal Design Meshify C</h4>
+                <p>Цена: 11 000 руб.</p>
+                <button onclick="addToCart('case', 'Fractal Design Meshify C', 11000)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/case2.avif"  alt="Full Tower Case">
+                <h4>Corsair 4000D Airflow</h4>
+                <p>Цена: 13 500 руб.</p>
+                <button onclick="addToCart('case', 'Corsair 4000D Airflow', 13500)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/cs33.webp"  alt="Micro ATX Case">
+                <h4>Lian Li Lancool 205 Mesh</h4>
+                <p>Цена: 9 800 руб.</p>
+                <button onclick="addToCart('case', 'Lian Li Lancool 205 Mesh', 9800)">🛒 Добавить в корзину</button>
+            </div>
+        </section>
+
+
+        <section id="builds" class="tab">
+            <h2>⚙️ Готовые сборки</h2>
+            <div class="product">
+                <img src="img/build1.webp" alt="Gaming PC Build">
+                <h4>Gaming PC - RTX 3060 Build</h4>
+                <p>Цена: 85 000 руб.</p>
+                <p><small>Intel i5-12400F | RTX 3060 | 16GB RAM | 1TB SSD</small></p>
+                <button onclick="addToCart('build', 'Gaming PC - RTX 3060 Build', 85000)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/build2.webp"  alt="Workstation Build">
+                <h4>Workstation - Ryzen 7 Build</h4>
+                <p>Цена: 120 000 руб.</p>
+                <p><small>AMD Ryzen 7 5800X | RTX 3070 | 32GB RAM | 2TB SSD</small></p>
+                <button onclick="addToCart('build', 'Workstation - Ryzen 7 Build', 120000)">🛒 Добавить в корзину</button>
+            </div>
+            <div class="product">
+                <img src="img/build3.png"  alt="Budget Gaming Build">
+                <h4>Budget Gaming PC</h4>
+                <p>Цена: 45 000 руб.</p>
+                <p><small>Intel i3-12100F | RX 6600 | 16GB RAM | 512GB SSD</small></p>
+                <button onclick="addToCart('build', 'Budget Gaming PC', 45000)">🛒 Добавить в корзину</button>
+            </div>
+        </section>
+    </main>
+
+
+    <section id="cart" class="cart-section">
+        <h2>🛒 Корзина (<span id="cartCount">0</span>)</h2>
+        <div id="cartItems"></div>
+        <div style="margin-top: 15px;">
+            <p><strong>Общая сумма: <span id="totalPrice">0</span> руб.</strong></p>
+            <button onclick="clearCart()" style="width: 100%; background: #666; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; margin-bottom: 10px;">🗑️ Очистить корзину</button>
+        </div>
+    </section>
+
+
+    <button id="placeOrderBtn" onclick="checkout()">🚀 Оформить заказ</button>
+
+    <script>
+
+        let cart = []; 
+        let currentFilter = []; 
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartDisplay();
+            showTab('cpus'); 
+        });
+
+
+        function showTab(tabName) {
+
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+
+            document.getElementById(tabName).classList.add('active');
+
+
+            const links = document.querySelectorAll('nav a');
+            links.forEach(link => link.style.fontWeight = 'normal');
+            event.target.style.fontWeight = 'bold';
+        }
+
+
+        function addToCart(category, name, price) {
+            const existingItem = cart.find(item => item.name === name);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ category, name, price, quantity: 1 });
+            }
+
+            updateCartDisplay();
+            showNotification(`${name} добавлен в корзину!`);
+        }
+
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+        }
+
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const totalPrice = document.getElementById('totalPrice');
+
+            let total = 0;
+            let count = 0;
+
+            cartItems.innerHTML = '';
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                count += item.quantity;
+
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <small>Категория: ${item.category} | Цена: ${item.price} руб.</small><br>
+                        <span>Количество: ${item.quantity}</span>
+                        <button onclick="removeFromCart(${index})" style="float: right;">❌</button>
+                        <div style="clear: both;"></div>
+                    </div>
+                    <hr style="margin: 8px 0; border: none; border-top: 1px solid #444;">
+                `;
+                cartItems.appendChild(cartItem);
+            });
+
+            cartCount.textContent = count;
+            totalPrice.textContent = total.toLocaleString();
+
+
+            document.getElementById('cart').style.display = cart.length > 0 ? 'block' : 'none';
+        }
+
+
+        function clearCart() {
+            if (confirm('Вы уверены, что хотите очистить корзину?')) {
+                cart = [];
+                updateCartDisplay();
+                showNotification('Корзина очищена!');
+            }
+        }
+
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Ваша корзина пуста!');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const orderDetails = cart.map(item => 
+                `${item.name} (x${item.quantity}) - ${item.price * item.quantity} руб.`
+            ).join('\n');
+
+            const message = `Спасибо за заказ!\n\nДетали заказа:\n${orderDetails}\n\nОбщая сумма: ${total.toLocaleString()} руб.\n\nЗаказ будет обработан в ближайшее время.`;
+
+            alert(message);
+            cart = [];
+            updateCartDisplay();
+            showNotification('Заказ успешно оформлен!');
+        }
+
+        function applyFilters() {
+            const checkboxes = document.querySelectorAll('.filters input[type="checkbox"]:checked');
+            currentFilter = Array.from(checkboxes).map(cb => cb.value);
+
+            filterProducts();
+        }
+
+
+        function filterProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const products = document.querySelectorAll('.product');
+
+            products.forEach(product => {
+                const productName = product.querySelector('h4').textContent.toLowerCase();
+                const matchesSearch = productName.includes(searchTerm);
+                const matchesFilter = currentFilter.length === 0 || 
+                    currentFilter.some(filter => productName.includes(filter.toLowerCase()));
+
+                product.style.display = (matchesSearch && matchesFilter) ? 'block' : 'none';
+            });
+        }
+
+
+        function showNotification(message) {
+
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed; top: 20px; right: 20px; 
+                background: linear-gradient(135deg, #27ae60, #2ecc71); 
+                color: white; padding: 15px 20px; border-radius: 8px; 
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1001;
+                font-weight: bold; max-width: 300px;
+            `;
+            notification.textContent = message;
+
+            document.body.appendChild(notification);
+
+
+            setTimeout(() => {
+                notification.style.transition = 'opacity 0.5s ease';
+                notification.style.opacity = '0';
+                setTimeout(() => document.body.removeChild(notification), 500);
+            }, 3000);
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                filterProducts();
+            }
+        });
+    </script>
+</body>
+</html>
