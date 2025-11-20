@@ -595,10 +595,20 @@
         }
 
 
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            updateCartDisplay();
-        }
+     function removeFromCart(index) {
+  
+  let item = cart[index];
+
+  
+  if (item.quantity > 1) {
+    item.quantity--; 
+  } else {
+    
+    cart.splice(index, 1); 
+  }
+
+  updateCartDisplay(); 
+}
 
 
         function updateCartDisplay() {
